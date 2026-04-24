@@ -1,0 +1,184 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f4f6f9;
+  color: #222;
+}
+
+nav {
+  background: #2c3e50;
+  padding: 15px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  margin: 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #1abc9c;
+}
+
+header {
+  background: #1abc9c;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+.container {
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 15px;
+  margin: 15px 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+button {
+  padding: 10px;
+  background: #1abc9c;
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+button:hover {
+  background: #16a085;
+}
+/* Remove bullet points */
+.clean-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Style each list item like a card */
+.clean-links li {
+  background: white;
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: 0.2s;
+}
+
+/* Hover effect */
+.clean-links li:hover {
+  background: #1abc9c;
+}
+
+/* Make links look nice */
+.clean-links a {
+  text-decoration: none;
+  color: #2c3e50;
+  font-weight: bold;
+  display: block;
+}
+
+/* Hover text color change */
+.clean-links li:hover a {
+  color: white;
+}
+.mission-flex {
+  display: flex;
+  align-items: center; /* Centers items vertically */
+  gap: 20px;           /* Adds space between the text and the image */
+}
+
+/* This ensures the text stays flexible */
+.mission-flex p {
+  flex: 1; 
+}
+
+/* This controls the image size and prevents it from shrinking */
+.side-img {
+  width: 250px;
+  height: auto;
+  border-radius: 8px; /* Optional: rounds the corners of your logo */
+}
+
+/* Mobile Friendly: Stack them vertically on small screens */
+@media (max-width: 600px) {
+  .mission-flex {
+    flex-direction: column;
+  }
+}
+.board {
+  padding: 40px;
+  text-align: center;
+}
+
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.member {
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.member img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+}
+
+.member h3 {
+  margin: 10px 0 5px;
+}
+
+.role {
+  font-weight: bold;
+  color: #555;
+}
+
+.bio {
+  font-size: 14px;
+  color: #666;
+}
+.aldinger-images {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.aldinger-images img {
+  width: 320px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.donate-box {
+  text-align: center;
+}
+
+.donate-button {
+  display: inline-block;
+  padding: 15px 30px;
+  background-color: #4CAF50;
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  border-radius: 8px;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.donate-button:hover {
+  background-color: #45a049;
+}

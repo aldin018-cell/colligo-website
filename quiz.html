@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Pathway Intake Assessment</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="mission.html">Mission</a>
+  <a href="about.html">About</a>
+  <a href="resources.html">Resources</a>
+  <a href="quiz.html">Pathway Intake</a>
+  <a href="videos.html">Videos</a>
+  <a href="sudden-loss.html">Sudden Loss</a>
+  <a href="contact.html">Contact</a>
+  <a href="quick-links.html">Quick Links</a>
+  <a href="Donate.html">Donate</a>
+</nav>
+
+<header>
+  <h1>Family Support Intake Assessment</h1>
+  <p>Answer the questions below to receive a personalized support pathway.</p>
+</header>
+
+<div class="container">
+
+<!-- BASIC INFO -->
+<div class="card">
+  <h2>1. Basic Information</h2>
+
+  <input type="text" id="name" placeholder="Full Name"><br><br>
+
+  <select id="ageGroup">
+    <option value="">Select Age Group</option>
+    <option>18-25</option>
+    <option>26-40</option>
+    <option>41-60</option>
+    <option>60+</option>
+  </select><br><br>
+
+  <select id="language">
+    <option value="">Primary Language</option>
+    <option>English</option>
+    <option>Spanish</option>
+    <option>Other</option>
+  </select>
+
+</div>
+
+<!-- CURRENT NEEDS -->
+<div class="card">
+  <h2>2. What are you currently experiencing?</h2>
+
+  <label><input type="checkbox" id="mental"> Mental Health Challenges</label><br>
+  <label><input type="checkbox" id="financial"> Financial Stress</label><br>
+  <label><input type="checkbox" id="housing"> Housing Instability</label><br>
+  <label><input type="checkbox" id="grief"> Grief or Sudden Loss</label><br>
+  <label><input type="checkbox" id="legal"> Legal Issues</label><br>
+
+</div>
+
+<!-- SEVERITY -->
+<div class="card">
+  <h2>3. How urgent is your situation?</h2>
+
+  <label><input type="radio" name="urgency" value="low"> Low</label><br>
+  <label><input type="radio" name="urgency" value="medium"> Medium</label><br>
+  <label><input type="radio" name="urgency" value="high"> High / Crisis</label>
+
+</div>
+
+<!-- SUPPORT SYSTEM -->
+<div class="card">
+  <h2>4. Support System</h2>
+
+  <label><input type="checkbox" id="familySupport"> Family Support</label><br>
+  <label><input type="checkbox" id="communitySupport"> Community/Church</label><br>
+  <label><input type="checkbox" id="noSupport"> Limited or No Support</label><br>
+
+</div>
+
+<!-- HOUSING -->
+<div class="card">
+  <h2>5. Current Living Situation</h2>
+
+  <select id="housingStatus">
+    <option value="">Select One</option>
+    <option>Stable Housing</option>
+    <option>Living with Family</option>
+    <option>Temporary Housing</option>
+    <option>Homeless</option>
+  </select>
+
+</div>
+
+<!-- GOALS -->
+<div class="card">
+  <h2>6. What are your goals?</h2>
+
+  <textarea id="goals" rows="4" placeholder="Describe your goals..."></textarea>
+</div>
+
+<!-- BUTTON -->
+<div class="card">
+  <button onclick="generatePathway()">Get My Support Plan</button>
+
+  <h2>Your Recommended Pathway:</h2>
+  <p id="result"></p>
+</div>
+
+</div>
+
+<script>
+function generatePathway() {
+
+  let name = document.getElementById("name").value;
+
+  let mental = document.getElementById("mental").checked;
+  let financial = document.getElementById("financial").checked;
+  let housing = document.getElementById("housing").checked;
+  let grief = document.getElementById("grief").checked;
+  let legal = document.getElementById("legal").checked;
+
+  let urgency = document.querySelector('input[name="urgency"]:checked');
+
+  let noSupport = document.getElementById("noSupport").checked;
+  let housingStatus = document.getElementById("housingStatus").value;
+
+  let result = "";
+
+  if (name === "") {
+    result = "Please enter your name.";
+  } else {
+    result = "<strong>Hello " + name + ".</strong><br><br>";
+
+    // URGENCY CHECK
+    if (urgency && urgency.value === "high") {
+      result += "⚠️ Immediate support is recommended. Consider contacting a crisis line (988).<br><br>";
+    }
+
+    // CONDITIONS
+    if (mental) {
+      result += "🧠 Mental Health Services (therapy, counseling)<br>";
+    }
+
+    if (financial) {
+      result += "💰 Financial Assistance (SSI, SSDI, aid programs)<br>";
+    }
+
+    if (housing) {
+      result += "🏠 Housing Support Services<br>";
+    }
+
+    if (grief) {
+      result += "💙 Grief Counseling & Support Groups<br>";
+    }
+
+    if (legal) {
+      result += "⚖️ Legal Aid & Advocacy Services<br>";
+    }
+
+    // EXTRA LOGIC
+    if (noSupport) {
+      result += "<br>🤝 Strong recommendation: Peer support or case management services.<br>";
+    }
+
+    if (housingStatus === "Homeless") {
+      result += "<br>🚨 Priority: Emergency housing assistance needed.<br>";
+    }
+
+    if (!mental && !financial && !housing && !grief && !legal) {
+      result += "Please select at least one area of need.";
+    }
+  }
+
+  document.getElementById("result").innerHTML = result;
+}
+</script>
+
+</body>
+</html>

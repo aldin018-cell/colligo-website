@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Contact - Calligo Works</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVIGATION (same on all pages) -->
+<nav>
+  <a href="index.html">Home</a>
+  <a href="mission.html">Mission</a>
+  <a href="about.html">About</a>
+  <a href="resources.html">Resources</a>
+  <a href="quiz.html">Pathway Intake</a>
+  <a href="videos.html">Videos</a>
+  <a href="sudden-loss.html">Sudden Loss</a>
+  <a href="contact.html">Contact</a>
+  <a href="quick-links.html">Quick Links</a>
+  <a href="Donate.html">Donate</a>
+</nav>
+
+<header>
+  <h1>Contact & Support Information</h1>
+  <p>If you need help, reach out using the form or use the resources below.</p>
+</header>
+
+<div class="container">
+
+  <!-- CONTACT FORM -->
+  <div class="card">
+    <h2>Send Us a Message</h2>
+
+    <form id="contactForm">
+      
+      <label>Name:</label><br>
+      <input type="text" id="name" required><br><br>
+
+      <label>Email:</label><br>
+      <input type="email" id="email" required><br><br>
+
+      <label>Message:</label><br>
+      <textarea id="message" rows="5" required></textarea><br><br>
+
+      <button type="button" onclick="submitForm()">Submit</button>
+
+    </form>
+
+    <p id="formResult"></p>
+  </div>
+
+  <!-- IMPORTANT CONTACT TABLE -->
+  <div class="card">
+    <h2>Emergency & Support Contacts</h2>
+
+    <table border="1" cellpadding="10">
+      <tr>
+        <th>Service</th>
+        <th>Phone Number</th>
+      </tr>
+      <tr>
+        <td>Suicide & Crisis Lifeline</td>
+        <td>988</td>
+      </tr>
+      <tr>
+        <td>National Suicide Prevention Hotline</td>
+        <td>1-800-273-8255</td>
+      </tr>
+      <tr>
+        <td>Emergency Services</td>
+        <td>911</td>
+      </tr>
+      <tr>
+        <td>Mental Health Support</td>
+        <td>1-800-662-HELP</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- EXTERNAL LINKS -->
+  <div class="card">
+    <h2>Helpful External Resources</h2>
+
+    <ul>
+      <li><a href="https://www.ssa.gov" target="_blank">Social Security Administration</a></li>
+      <li><a href="https://www.mentalhealth.gov" target="_blank">Mental Health Resources</a></li>
+      <li><a href="https://www.google.com" target="_blank">Search for Local Services</a></li>
+    </ul>
+
+  </div>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+function submitForm() {
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+  let message = document.getElementById("message").value;
+
+  if (name === "" || email === "" || message === "") {
+    document.getElementById("formResult").innerText =
+      "Please fill out all fields.";
+    document.getElementById("formResult").style.color = "red";
+  } else {
+    document.getElementById("formResult").innerText =
+      "Thank you " + name + ", your message has been received.";
+    document.getElementById("formResult").style.color = "green";
+
+    // clear form
+    document.getElementById("contactForm").reset();
+  }
+}
+</script>
+
+</body>
+</html>
